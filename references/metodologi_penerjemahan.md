@@ -125,6 +125,13 @@ Bahasa Indonesia sangat sering menggunakan awalan pasif *di-kan* yang tidak memi
 | **Program Studi / Jurusan** | **Department of [Informatics] / Study Program** |
 | **Fakultas Teknik** | **Faculty of Engineering** |
 
+### 4.4 Protokol Eliminasi Pola Detektor AI (*Perplexity & Burstiness Alignment*)
+Untuk mencegah naskah akademik terdeteksi sebagai keluaran AI (60%–100% pada GPTZero/Turnitin), proses penerjemahan wajib menerapkan kaidah penulisan peneliti manusia asli:
+1. **Injeksi Kalimat Pendek (*High Burstiness*):** Sisipkan 15%–20% kalimat pendek (5–11 kata) yang menyatakan fakta teknis atau penegasan langsung. Jangan biarkan seluruh kalimat seragam di kisaran 25–30 kata.
+2. **Larangan Pembuka Kalimat Monoton (*Front-Loaded Adverb Ban*):** Minimal 70% kalimat harus dibuka langsung dengan subjek konkret (*noun phrase*), bukan diawali kata keterangan (*Specifically, Consequently, Moreover, Beyond X*). Dilarang menyusun dua kalimat berturut-turut dengan kata pembuka transisi.
+3. **Kata Kerja Aksi Rekayasa Riil (*Ground-Level Verbs*):** Gunakan kata kerja langsung yang digunakan engineer di lapangan (*gnaw, ruin, damage, trip, cut off, drop, rise, force, leak, burn*), bukan kata serapan abstrak yang dipaksakan.
+4. **Peniruan Korpus Peneliti Asli:** Selalu bandingkan gaya kalimat dengan paper referensi bereputasi (seperti Elsevier *Awal et al. 2024*, IEEE *Chen & Ran 2019*, Springer *Yamashita et al. 2018*, JMLR *Srivastava et al. 2014*).
+
 ---
 
 ## 5. PROTOKOL PERLINDUNGAN ASET & FORMULA

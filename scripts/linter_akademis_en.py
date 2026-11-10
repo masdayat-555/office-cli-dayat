@@ -16,6 +16,7 @@ import re
 import os
 import json
 import argparse
+import statistics
 
 # 1. Katalog Kata Klise AI Terlarang & Saran Pengganti Baku
 AI_BUZZWORDS = {
@@ -74,6 +75,38 @@ AI_BUZZWORDS = {
     r"\bin the .* landscape\b": (
         "Landscape ('in the technological landscape')",
         "Gunakan: 'in the field of...', 'in current applications'"
+    ),
+    r"\bto bridge this gap\b": (
+        "To bridge this gap (Frasa formulaik otomatis LLM)",
+        "Gunakan: 'To address these constraints', 'To resolve this issue', atau nyatakan aksi langsung"
+    ),
+    r"\b(?:crucial|critical) bottleneck\b": (
+        "Crucial/Critical bottleneck (Klise AI berulang)",
+        "Gunakan: 'major technical constraint', 'primary engineering hurdle'"
+    ),
+    r"\bplays a (?:crucial|pivotal|vital) role in\b": (
+        "Plays a crucial/pivotal role in (Klise pembesar AI)",
+        "Gunakan: 'is essential for', 'is required for', atau langsung ke dampak teknisnya"
+    ),
+    r"\bintricate (?:interplay|dynamics)\b": (
+        "Intricate interplay (Metafora puitis khas AI)",
+        "Gunakan: 'interaction', 'relationship', 'coupling'"
+    ),
+    r"\bnuanced understanding\b": (
+        "Nuanced understanding (Jargon generik AI)",
+        "Gunakan: 'detailed characterization', 'systematic analysis'"
+    ),
+    r"\ba key takeaway\b": (
+        "Key takeaway (Jargon bisnis non-ilmiah)",
+        "Gunakan: 'a notable finding', 'the primary outcome'"
+    ),
+    r"\bit is worth noting that\b|\bit is important to emphasize that\b": (
+        "Filler pembuka mekanis AI",
+        "Hapus langsung, mulai dengan fakta atau subjek utamanya"
+    ),
+    r"\bexhibit exceptional\b": (
+        "Exhibit exceptional (Hiperbola AI)",
+        "Gunakan fakta terukur atau deskripsi perilaku ilmiah standar"
     ),
 }
 
@@ -148,6 +181,76 @@ def lint_text(text: str, check_pronouns: bool = True):
                     "snippet": line.strip()
                 })
 
+    # 4. Analisis Burstiness & Flow Anti-AI (Jika teks cukup panjang)
+    flow_findings = check_burstiness_and_flow(text)
+    findings.extend(flow_findings)
+
+    return findings
+
+def check_burstiness_and_flow(text: str):
+    clean = re.sub(r'et al\.', 'et_al', text)
+    clean = re.sub(r'\b[A-Z]\.', 'X_init', clean)
+    clean = re.sub(r'Eq\.\s*\d+', 'Eq_num', clean)
+    clean = re.sub(r'Fig\.\s*\d+', 'Fig_num', clean)
+    
+    raw_sentences = re.split(r'(?<=[.!?])\s+(?=[A-Z0-9])', clean.replace('\n', ' '))
+    sentences = [s.strip() for s in raw_sentences if len(s.strip().split()) > 2]
+    
+    findings = []
+    if len(sentences) < 5:
+        return findings
+        
+    counts = [len(s.split()) for s in sentences]
+    mean_len = statistics.mean(counts)
+    std_dev = statistics.stdev(counts) if len(counts) > 1 else 0
+    
+    # 1. Burstiness check (Deteksi keseragaman kalimat pemicu AI detector)
+    if std_dev < 5.5 and mean_len > 20:
+        findings.append({
+            "line": 1,
+            "col": 1,
+            "category": "AI_BURSTINESS",
+            "matched": f"std_dev={std_dev:.1f}, mean={mean_len:.1f} kata",
+            "rule": "Ritme kalimat terlalu seragam (Low Burstiness - Pemicu Utama AI Detector)",
+            "suggestion": "Tingkatkan variasi: sisipkan kalimat pendek (5-11 kata) dan kombinasikan dengan kalimat majemuk (25-35 kata).",
+            "snippet": f"Total {len(sentences)} kalimat dievaluasi."
+        })
+        
+    # 2. Front-loaded transition check (Deteksi penumpukan kata sambung di awal kalimat)
+    front_markers = [
+        'specifically', 'moreover', 'furthermore', 'additionally', 'notably', 
+        'conversely', 'similarly', 'nevertheless', 'consequently', 'morphologically', 
+        'in order to', 'to bridge', 'to eliminate', 'to automate', 'beyond '
+    ]
+    
+    front_count = 0
+    consecutive = 0
+    max_consecutive = 0
+    
+    for s in sentences:
+        first_few = s.lower().split()[:3]
+        first_phrase = ' '.join(first_few)
+        is_front = any(first_phrase.startswith(m) for m in front_markers)
+        if is_front:
+            front_count += 1
+            consecutive += 1
+            if consecutive > max_consecutive:
+                max_consecutive = consecutive
+        else:
+            consecutive = 0
+            
+    pct = (front_count / len(sentences)) * 100
+    if pct > 25 or max_consecutive >= 2:
+        findings.append({
+            "line": 1,
+            "col": 1,
+            "category": "AI_FRONT_LOADED",
+            "matched": f"{front_count}/{len(sentences)} kalimat ({pct:.1f}%), konsekutif={max_consecutive}",
+            "rule": "Terlalu banyak kalimat diawali kata transisi mekanis (Front-loaded Transitions)",
+            "suggestion": "Buka minimal 70% kalimat langsung dengan subjek/kata benda teknis konkret. Hindari 2 kalimat berurutan dengan kata transisi.",
+            "snippet": "Terdeteksi pola formulaik adverb/participle di awal kalimat."
+        })
+        
     return findings
 
 def format_report_text(findings, total_lines):

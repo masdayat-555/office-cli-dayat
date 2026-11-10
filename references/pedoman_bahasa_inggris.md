@@ -38,6 +38,9 @@ Berikut adalah kata-kata dan pola frasa yang paling sering diwaspadai oleh edito
 | **Foster / Harness** | Metafora persuasif | **Promote, enable, improve, capture, utilize** |
 | **Seamless / Cutting-edge** | Gaya bahasa brosur pemasaran | **Integrated, automated, modern, state-of-the-art** |
 | **Game-changer / Paradigm shift** | Klaim berlebihan tanpa bukti | **Substantial advancement, notable improvement** |
+| **To bridge this gap / Crucial bottleneck** | Frasa formulaik otomatis LLM | **To resolve this constraint / A major technical hurdle** |
+| **Intricate interplay / Rich tapestry** | Metafora puitis khas AI | **Complex interaction, diverse components** |
+| **Nuanced understanding / Deep dive** | Jargon generik AI | **Detailed analysis, comprehensive evaluation** |
 
 ### 2.2 Pola Kalimat Retorika Mesin yang Dilarang
 1. **Pola Kontras Paksa (*Forced Contrast*):**  
@@ -48,6 +51,67 @@ Berikut adalah kata-kata dan pola frasa yang paling sering diwaspadai oleh edito
    Hindari kalimat filosofis pendek seperti *"The contrast is the paper."* atau *"Simplicity is efficiency."*. Jurnal ilmiah menuntut pelaporan faktual.
 3. **Penggunaan Tanda Pisah Em-Dash (`—`) Berlebihan:**  
    Batasi em-dash maksimal 2–3 per 1.000 kata. Jangan jadikan em-dash sebagai jalan pintas menghindari struktur anak kalimat atau tanda koma/titik-dua.
+4. **Formulaic Front-Loaded Transitions (Pola Paling Memicu AI Detector):**  
+   Dilarang keras menyusun paragraf di mana setiap kalimat dibuka dengan kata keterangan/adverbial transisi (*Morphologically,*, *Specifically,*, *Beyond X,*, *Conversely,*, *Similarly,*, *Nevertheless,*, *To automate...*, *To bridge this gap...*). AI detector modern melatih bobot deteksi tertinggi pada pola sintaksis seragam ini.
+
+---
+
+### 2.3 Prinsip Anti-AI Detector: Natural Human Entropy & Burstiness (Belajar dari Paper Referensi Scopus/IEEE)
+
+Teks yang ditulis oleh LLM memiliki kelemahan fatal: **terlalu seragam (*low entropy / low perplexity*)** dan **panjang kalimat monoton (~22–30 kata) tanpa dinamika ritme (*zero burstiness*)**. Peneliti manusia asli menulis dengan gaya yang memiliki *natural randomness* dan keberanian menggunakan kata kerja lapangan yang lugas.
+
+#### Matriks Variasi Panjang Kalimat (*Burstiness Matrix*)
+Dalam setiap bagian naskah (misalnya Introduction), struktur kalimat wajib mendistribusikan tiga kelompok panjang:
+1. **Kalimat Pendek & Lugas (5–11 kata) [Porsi: 15%–20%]:**  
+   Digunakan untuk pernyataan fakta lapangan yang tegas, transisi tajam, atau penegasan batasan teknis.  
+   *Contoh:* *"Traditional remedies carry steep drawbacks."* (5 kata)  
+   *Contoh:* *"Car engine bays are a prime target."* (8 kata)  
+   *Contoh:* *"Objectives can be stochastic."* (Kingma & Ba, 2014) (4 kata)  
+   *Contoh:* *"Medical research is no exception."* (Yamashita et al., 2018) (5 kata)
+2. **Kalimat Sedang (12–22 kata) [Porsi: 55%–60%]:**  
+   Menjadi tulang punggung penjelasan teknis, alur sebab-akibat, dan telaah pustaka.  
+   *Contoh:* *"Rats thrive in urban environments and man-made structures (Modlinska & Pisula, 2020)."* (10 kata)
+3. **Kalimat Majemuk / Teknis Elaboratif (23–40 kata) [Porsi: 20%–25%]:**  
+   Menguraikan parameter rekayasa, hubungan multi-variabel, atau metodologi bertingkat.
+
+#### Kaidah Pembukaan Kalimat (*Sentence Starters*)
+- **Minimal 70% kalimat dalam satu bagian WAJIB dibuka langsung oleh Subjek atau Kata Benda Teknis konkret** (*"Cable damage causes..."*, *"PIR sensors measure..."*, *"Deep neural networks contain..."*, *"Edge computing provides..."*).
+- **Maksimal 1 kalimat per paragraf** yang boleh diawali kata transisi koma (*"However,"*, *"Consequently,"*).
+- **Dilarang keras** membuka 2 kalimat berturut-turut dengan kata keterangan/partisipial.
+
+#### Penggunaan Kata Kerja Rekayasa Lapangan (*Ground-Level Engineering Action Verbs*)
+Jangan mengganti kata kerja aksi teknis yang nyata dengan sinonim thesaurus yang muluk-muluk. Gunakan kata kerja langsung yang lazim digunakan peneliti engineering:
+* Gunakan: **gnaw, cut, damage, ruin, burn, leak, strip, fail, drop, rise, force, move, run, trip, waste, trigger**.
+* Hindari memaksakan: *perpetually necessitate, rigid substrate, salient harmonics, imperative deployment, mitigate the dilemma*.
+
+#### Asimetri Paragraf (*Organic Asymmetric Pacing*)
+Peneliti manusia tidak menulis dengan jumlah kalimat yang persis sama di setiap paragraf. Hindari memaksakan format kaku 5 kalimat di setiap paragraf. Biarkan ada paragraf latar belakang lapangan yang ringkas (3–4 kalimat), disusul paragraf tinjauan rekayasa yang lebih rinci (5–7 kalimat).
+
+---
+
+### 2.4 Korpus Sampel Nyata Peneliti Manusia dari Paper Referensi (Elsevier, IEEE, Springer, JMLR, ICCV)
+
+Gunakan pola-pola otentik berikut sebagai acuan gaya penulisan (*reference benchmarks*):
+
+#### Sampel A: Elsevier - *Smart Agricultural Technology* (Awal et al., 2024)
+> *"Electronic pest repellents are devices that utilize electromagnetic or ultrasonic waves to deter various insects and pests, including mosquitoes, flies, spiders, fleas, cockroaches, rodents, and others [1]. Rodents cause significant damage to stored grain, affecting food security and the income of small-scale farmers. According to the World Health Organization’s estimates, rats contaminate and ruin enough food annually, which is equivalent to feeding 200 million people [2]... While humans can perceive sounds within the range of 20 Hz to 20 kHz, they cannot detect ultrasonic frequencies due to the limitations of their eardrums. Conversely, rodents possess hearing capabilities extending into the ultrasonic range, ranging from approximately 30 kHz to 110 kHz [10]. The rodents experience significant auditory distress when exposed to the high-frequency sound, forcing them to evacuate the affected area influenced by the ultrasound [11]..."*  
+> **Pelajaran Gaya:** Lugas, langsung menyebut daftar hama konkret, menggunakan kata kerja aktif riil (*contaminate, ruin, force, evacuate*), dan kontras pendengaran manusia vs tikus yang natural.
+
+#### Sampel B: IEEE - *Proceedings of the IEEE* (Chen & Ran, 2019)
+> *"Deep learning has recently been highly successful in machine learning across a variety of application domains, including computer vision, natural language processing, and big data analysis, among others... However, deep learning’s high accuracy comes at the expense of high computational and memory requirements for both the training and inference phases of deep learning. Training a deep learning model is space and computationally expensive due to millions of parameters that need to be iteratively refined over multiple time periods. Inference is computationally expensive due to the potentially high dimensionality of the input data... High accuracy and high resource consumption are defining characteristics of deep learning. To meet the computational requirements of deep learning, a common approach is to leverage cloud computing. To use cloud resources, data must be moved from the data source location on the network edge... to a centralized location in the cloud. This potential solution of moving the data from the source to the cloud introduces several challenges..."*  
+> **Pelajaran Gaya:** Memiliki *punchy one-liner* tegas (11 kata), pengulangan frasa teknis kunci secara wajar (*computationally expensive*), dan kata depan sederhana (*To use cloud resources, data must be moved...*).
+
+#### Sampel C: Springer - *Insights into Imaging* (Yamashita et al., 2018)
+> *"A tremendous interest in deep learning has emerged in recent years [1]. The most established algorithm among various deep learning models is convolutional neural network (CNN), a class of artificial neural networks that has been a dominant method in computer vision tasks since the astonishing results were shared on the object recognition competition known as the ImageNet Large Scale Visual Recognition Competition (ILSVRC) in 2012 [2, 3]. Medical research is no exception, as CNN has achieved expert-level performances in various fields... Needless to say, there has been a surge of interest in the potential of CNN among radiology researchers... This article focuses on the basic concepts of CNN and their application to various radiology tasks, and discusses its challenges and future directions..."*  
+> **Pelajaran Gaya:** Pembuka singkat dan hidup, nada percakapan akademik yang wajar (*"Medical research is no exception"*, *"Needless to say"*), dan penutupan ruang lingkup yang jernih.
+
+#### Sampel D: JMLR - *Journal of Machine Learning Research* (Srivastava, Hinton et al., 2014)
+> *"Deep neural networks contain multiple non-linear hidden layers and this makes them very expressive models that can learn very complicated relationships between their inputs and outputs. With limited training data, however, many of these complicated relationships will be the result of sampling noise, so they will exist in the training set but not in real test data even if it is drawn from the same distribution. This leads to overfitting and many methods have been developed for reducing it. These include stopping the training as soon as performance on a validation set starts to get worse, introducing weight penalties of various kinds such as L1 and L2 regularization and soft weight sharing..."*  
+> **Pelajaran Gaya:** Kalimat masalah yang sangat lugas (*"This leads to overfitting and many methods have been developed for reducing it."*), transisi *however* diletakkan di tengah kalimat setelah subjek, bukan selalu di awal.
+
+#### Sampel E: ICCV - *IEEE International Conference on Computer Vision* (He et al., 2015)
+> *"In this work, we present a result that surpasses the human-level performance reported by [26] on a more generic and challenging recognition task... In the last few years, we have witnessed tremendous improvements in recognition performance, mainly due to advances in two technical directions: building more powerful models, and designing effective strategies against overfitting. On one hand, neural networks are becoming more capable of fitting training data... On the other hand, better generalization is achieved by effective regularization techniques..."*  
+> **Pelajaran Gaya:** Penggunaan kontras simetris alami (*"On one hand... On the other hand..."*) untuk membandingkan kapasitas model vs regularisasi data.
 
 ---
 
