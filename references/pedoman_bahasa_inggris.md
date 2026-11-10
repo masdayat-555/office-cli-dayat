@@ -41,20 +41,31 @@ Berikut adalah kata-kata dan pola frasa yang paling sering diwaspadai oleh edito
 | **To bridge this gap / Crucial bottleneck** | Frasa formulaik otomatis LLM | **To resolve this constraint / A major technical hurdle** |
 | **Intricate interplay / Rich tapestry** | Metafora puitis khas AI | **Complex interaction, diverse components** |
 | **Nuanced understanding / Deep dive** | Jargon generik AI | **Detailed analysis, comprehensive evaluation** |
+| **Exhibit exceptional [adaptability]** | Hiperbola biologis AI | **Thrive in [urban areas], adapt well to...** |
+| **Necessitate perpetual gnawing** | Diksi thesaurus melambung | **Must constantly gnaw, continuously gnaw** |
+| **On rigid substrates** | Eufemisme steril AI | **On hard materials, on plastic and cables** |
+| **Salient [spectral] harmonics** | Klise representasi sinyal AI | **Frequency peaks, harmonic patterns** |
+| **Precluding aggressive [filtering]** | Diksi kaku non-rekayasa | **Avoiding heavy filters, preserving subtle cues** |
+| **Constraining operational viability** | Jargon manajemen/bisnis | **Impractical in tight spaces, hard to deploy** |
+| **Mitigate this dilemma** | Drama retorika AI | **Address this issue, resolve this trade-off** |
+| **Objectives are threefold: (1)...** | Template baku enumerasi bot | **Focuses on three goals: first, ... second, ...** |
 
-### 2.2 Pola Kalimat Retorika Mesin yang Dilarang
-1. **Pola Kontras Paksa (*Forced Contrast*):**  
-   Hindari pola berulang *"X, not Y"* atau *"X rather than Y"* dalam judul atau narasi utama.  
-   *Hindari:* *"An adaptive system rather than a static timer."*  
-   *Pakai:* *"An adaptive frequency-modulated system."*
-2. **Kalimat Slogan Pendek (*Punchline Sentences*):**  
-   Hindari kalimat filosofis pendek seperti *"The contrast is the paper."* atau *"Simplicity is efficiency."*. Jurnal ilmiah menuntut pelaporan faktual.
-3. **Penggunaan Tanda Pisah Em-Dash (`—`) Berlebihan:**  
-   Batasi em-dash maksimal 2–3 per 1.000 kata. Jangan jadikan em-dash sebagai jalan pintas menghindari struktur anak kalimat atau tanda koma/titik-dua.
-4. **Formulaic Front-Loaded Transitions (Pola Paling Memicu AI Detector):**  
-   Dilarang keras menyusun paragraf di mana setiap kalimat dibuka dengan kata keterangan/adverbial transisi (*Morphologically,*, *Specifically,*, *Beyond X,*, *Conversely,*, *Similarly,*, *Nevertheless,*, *To automate...*, *To bridge this gap...*). AI detector modern melatih bobot deteksi tertinggi pada pola sintaksis seragam ini.
+### 2.2 Dekonstruksi 6 Ciri Khas AI Slop (Belajar dari Kegagalan Deteksi LLM/Gemini)
 
----
+Berikut adalah 6 kebiasaan sistemik model bahasa (khususnya Gemini/ChatGPT) yang menyebabkan naskah langsung divonis 60%–100% oleh AI detector:
+
+1. **Diksi "Thesaurus Overkill" (Sindrom Kamus AI):**  
+   LLM cenderung memilih sinonim dengan bobot formalitas tertinggi (*rigid substrates, perpetual gnawing, salient harmonics, aversive states*) demi terkesan canggih. Peneliti manusia di lab menulis jauh lebih praktis (*hard materials, constantly gnaw, frequency peaks, distress calls*).
+2. **Ketergantungan Kronis pada Kata Sambung di Awal Kalimat (*The Adverbial Crutch*):**  
+   Untuk menyambung koherensi antar-kalimat, AI hampir selalu menaruh adverb di depan: *Morphologically,*, *Specifically,*, *Beyond X,*, *Conversely,*, *Similarly,*, *Nevertheless,*, *To automate...*, *To bridge this gap...*. Ini adalah **sidik jari nomor 1** yang dilacak oleh Turnitin dan GPTZero.
+3. **Cetak Biru Paragraf Seragam (*Symmetrical Paragraph Mold*):**  
+   Setiap paragraf AI selalu memiliki panjang identik (4–5 kalimat) dengan pola monoton: [Kalimat topik] $\rightarrow$ [Penjelasan teknis] $\rightarrow$ [Kontras kelemahan] $\rightarrow$ [Solusi]. Peneliti manusia menulis dengan asimetri alami: ada paragraf 2–3 kalimat yang padat fakta, disusul paragraf 6 kalimat yang menguraikan metodologi.
+4. **Formula Penutup Template (*The "Threefold" Curse*):**  
+   Paragraf penutup Introduction pada teks AI hampir selalu berbunyi: *"To bridge this gap, this study proposes the design, implementation, and empirical evaluation of... The specific objectives are threefold: (1) to construct..., (2) to evaluate..., and (3) to measure..."*. Ini adalah formula paling mudah ditebak (*lowest perplexity*) di dunia AI.
+5. **Ketiadaan "Grit" Lapangan (Abstraksi Konseptual Steril):**  
+   AI gemar menulis dalam konsep abstrak (*"incurs severe transmission latency and causes total system failure in signal-deprived spaces"*). Peneliti manusia menyajikan fakta empiris kasar (*"experiments show cloud offloading takes >200 ms"*, atau *"wireless signals drop out inside closed vehicle engine compartments"*).
+6. **Dikotomi Masalah-Solusi Berlebihan (*Artificial Hyperbolic Binaries*):**  
+   AI sering mendramatisasi masalah seolah bencana tak tertanggulangi (*catastrophic fires, severe hazards, steep drawbacks*) hanya untuk memposisikan sistem yang diusulkan sebagai penyelamat tunggal yang revolusioner. Peneliti manusia menggunakan nada tenang, terukur, dan fokus pada trade-off teknis yang realistis.
 
 ### 2.3 Prinsip Anti-AI Detector: Natural Human Entropy & Burstiness (Belajar dari Paper Referensi Scopus/IEEE)
 

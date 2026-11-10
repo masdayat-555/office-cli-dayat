@@ -108,6 +108,34 @@ AI_BUZZWORDS = {
         "Exhibit exceptional (Hiperbola AI)",
         "Gunakan fakta terukur atau deskripsi perilaku ilmiah standar"
     ),
+    r"\b(?:threefold|fourfold|fivefold)\b": (
+        "Threefold/Fourfold (Formula enumerasi kaku AI)",
+        "Gunakan penomoran langsung atau transisi naratif sederhana ('first, ... second, ...')"
+    ),
+    r"\bperpetual gnawing\b": (
+        "Perpetual gnawing (Thesaurus overkill AI)",
+        "Gunakan: 'constantly gnaw', 'continuously gnaw'"
+    ),
+    r"\brigid substrate[s]?\b": (
+        "Rigid substrate (Diksi eufemisme steril AI)",
+        "Gunakan: 'hard materials', 'cabling and plastic'"
+    ),
+    r"\bsalient (?:spectral )?harmonics\b": (
+        "Salient harmonics (Klise AI representasi sinyal)",
+        "Gunakan: 'frequency peaks', 'harmonic patterns'"
+    ),
+    r"\bprecluding aggressive\b": (
+        "Precluding aggressive (Diksi kaku non-rekayasa)",
+        "Gunakan: 'avoiding heavy filters'"
+    ),
+    r"\bconstraining (?:their )?operational viability\b": (
+        "Constraining operational viability (Jargon korporat AI)",
+        "Gunakan: 'making them impractical in tight spaces'"
+    ),
+    r"\bmitigate (?:this|the) dilemma\b": (
+        "Mitigate this dilemma (Klise dramatisasi AI)",
+        "Gunakan: 'address this issue', 'resolve this trade-off'"
+    ),
 }
 
 # 2. Pronomina Personal (Jika jurnal mewajibkan gaya impersonal)
