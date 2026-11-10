@@ -151,7 +151,7 @@ PERSONAL_PRONOUNS = {
 # 3. Masalah Tipografi & Angka
 TYPO_PATTERNS = [
     (r"\b\d+,\d+\s*%", "Koma desimal pada persentase (Gunakan titik desimal, misal '96.8%')"),
-    (r"\b\d+,\d+\b(?!\s*%)", "Kemungkinan koma desimal bahasa Indonesia (Gunakan titik desimal dalam bahasa Inggris)"),
+    (r"\b\d+,\d{1,2}\b(?!\s*%|\d)", "Kemungkinan koma desimal bahasa Indonesia (Gunakan titik desimal dalam bahasa Inggris)"),
     (r"(?<![,\.\d])\b\d+\s+%", "Spasi sebelum simbol persentase (Tulis rapat: '95%')"),
     (r"\b\d+(?:kHz|MHz|GHz|ms|min|h|cm|mm|kg|g|V|mA|W|dB)\b", "Kurang spasi antara angka dan satuan SI (misal '44.1 kHz', '5 V')"),
     (r"-\d+\s*(?:dB|°C|C|V|mA)", "Tanda minus keyboard '-' digunakan untuk nilai negatif (Gunakan Unicode minus '−' U+2212)"),
@@ -160,28 +160,34 @@ TYPO_PATTERNS = [
 def lint_text(text: str, check_pronouns: bool = True):
     lines = text.splitlines()
     findings = []
+    in_references = False
     
     for line_idx, line in enumerate(lines, start=1):
         # Abaikan baris heading atau komentar markdown
         if line.strip().startswith("<!--") or line.strip().startswith("```"):
             continue
 
-        # 1. Cek AI Buzzwords
-        for pat, (name, suggestion) in AI_BUZZWORDS.items():
-            matches = list(re.finditer(pat, line, re.IGNORECASE))
-            for m in matches:
-                findings.append({
-                    "line": line_idx,
-                    "col": m.start() + 1,
-                    "category": "AI_SLOP",
-                    "matched": m.group(0),
-                    "rule": name,
-                    "suggestion": suggestion,
-                    "snippet": line.strip()
-                })
+        stripped = line.strip()
+        if re.match(r'^(?:#+\s*)?(?:References|REFERENCES)\b', stripped):
+            in_references = True
 
-        # 2. Cek Personal Pronouns
-        if check_pronouns:
+        # 1. Cek AI Buzzwords (hanya di luar daftar referensi/pustaka)
+        if not in_references:
+            for pat, (name, suggestion) in AI_BUZZWORDS.items():
+                matches = list(re.finditer(pat, line, re.IGNORECASE))
+                for m in matches:
+                    findings.append({
+                        "line": line_idx,
+                        "col": m.start() + 1,
+                        "category": "AI_SLOP",
+                        "matched": m.group(0),
+                        "rule": name,
+                        "suggestion": suggestion,
+                        "snippet": line.strip()
+                    })
+
+        # 2. Cek Personal Pronouns (hanya di luar daftar referensi/pustaka)
+        if check_pronouns and not in_references:
             for pat, desc in PERSONAL_PRONOUNS.items():
                 matches = list(re.finditer(pat, line, re.IGNORECASE))
                 for m in matches:
