@@ -56,9 +56,11 @@ office-cli/
 │   ├── mendeley_upload.py                   # Pengunggah metadata PDF ke Mendeley
 │   ├── linter_akademis_en.py                # Linter deterministik bahasa Inggris ilmiah & eliminasi AI slop (delve, etc.)
 │   ├── linter_tata_bahasa_id.py             # Linter deterministik tata bahasa Indonesia baku EYD V & pleonasme
-│   └── docx_zotero_guard.py                 # Pelindung tokenisasi field codes Zotero & OMML formula pada DOCX
+│   ├── docx_zotero_guard.py                 # Pelindung tokenisasi field codes Zotero & OMML formula pada DOCX
+│   └── render_colab_cells.py                # Ekstraktor screenshot 1x run Colab & grafik bersih 300 DPI dari .ipynb
 ├── templates/
 │   ├── template_jurnal_sinta.docx           # Master template OJS SINTA (A4, 1-inch, Page 1 Fit, APA Table)
+│   ├── template_laporan_tugas.docx          # Master template Laporan Tugas Kuliah / Paper Solusi IT (Netral, A4, Cover Resmi)
 │   ├── template_laporan_tugas_akhir.docx    # Master template Skripsi / TA (A4, 4-3-3-3 cm, 5 Bab)
 │   ├── template_laporan_kerja_praktik.docx  # Master template Laporan KP / Magang Industri
 │   ├── template_laporan_praktikum.docx      # Master template Laporan Praktikum (Cover resmi Janabadra, Heading hitam, native SDT TOC)
@@ -66,6 +68,8 @@ office-cli/
 │   ├── template_lkm_metode_numerik.docx     # Master template Laporan Keseluruhan Modul (Monograf 5 Bab, TOC native)
 │   └── Template IASSSF.docx                 # Master template Artikel Jurnal Internasional IASSSF (Cambria, Single-Column, APA 7th)
 └── references/
+    ├── pedoman_laporan_tugas_kuliah.md      # Pedoman penyusunan Laporan Tugas Kuliah & Paper Solusi IT (Matkul E-Gov/IT)
+    ├── pedoman_laporan_analisis_data.md     # Pedoman khusus Laporan Analisis Data (Colab/Jupyter/Non-Colab, Format Tugas)
     ├── pedoman_jurnal_sinta.md              # Panduan lengkap penulisan jurnal SINTA 1-6 (IMRaD baku)
     ├── pedoman_jurnal_scopus.md             # Panduan jurnal internasional bereputasi Scopus Q1-Q4
     ├── pedoman_jurnal_iasssf.md             # Panduan naskah jurnal internasional IASSSF (Cambria, APA 7th >30 refs, CRediT, Anti-Sok Tau)
@@ -354,7 +358,10 @@ Jika pengguna menyertakan pedoman khusus dari institusinya (misalnya format marg
 ## 8. FORMAT TUGAS KULIAH (LEMBAR JAWABAN MAHASISWA)
 
 > [!IMPORTANT]
-> Bagian ini berlaku untuk **tugas kuliah biasa** (lembar jawaban, soal latihan) — bukan jurnal, bukan skripsi. Aturannya berbeda dan lebih sederhana.
+> Bagian ini berlaku untuk **tugas kuliah biasa / laporan temuan** (lembar jawaban, soal latihan) — bukan jurnal, bukan skripsi, bukan paper proyek ber-cover.
+> - **TANPA COVER:** Dilarang membuat halaman cover/sampul; langsung mulai di halaman 1.
+> - **WARNA WAJIB HITAM (`#000000`):** Seluruh judul, subjudul, caption, tabel, dan isi teks **WAJIB** hitam pekat (`000000`). Dilarang menggunakan teks biru atau warna aksen lain.
+> - **ANTI-YAPPING (LUGAS & RAMAH DIBACA):** Dilarang menambah bab pendahuluan/kesimpulan bertele-tele atau narasi basa-basi. Jelaskan data dengan lugas, tegas, padat, dan enak dibaca manusia.
 
 ### 8.1 Cara Membaca Dokumen Sumber
 
@@ -367,14 +374,13 @@ officecli info "file.docx"          # lihat struktur DOM
 
 ### 8.2 Header & Identitas
 
-Format identitas adalah **plain paragraf biasa**, bukan tabel, bukan garis:
+Format identitas adalah **plain paragraf biasa** di bagian atas halaman 1 (tanpa cover, bukan tabel, bukan garis). Cukup **Nama dan NIM** saja (tambahkan Mata Kuliah hanya jika diminta):
 
 ```
-JUDUL TUGAS MATA KULIAH (center, bold, TNR 13pt)
+JUDUL TUGAS (center, bold, hitam #000000, TNR 13-14pt)
 
-Nama        : [Nama Lengkap] / [NIM]
-Nama        : [Nama Lengkap] / [NIM]    ← jika kelompok
-Mata Kuliah : [Nama Mata Kuliah]
+Nama : [Nama Lengkap]
+NIM  : [NIM]
 ```
 
 **Larangan mutlak pada bagian identitas:**
@@ -467,6 +473,12 @@ Sesuai Supreme Directive 00, penyusunan tugas kuliah **WAJIB menggunakan OfficeC
    - Font: Times New Roman 12 pt.
    - Spasi baris: 1,15x (`lineSpacing: "1.15x"`).
    - Alignment: Justified untuk isi teks, Center untuk Judul Tugas.
+
+### 8.9 Format Khusus Laporan Analisis Data (Colab / Jupyter / Non-Colab)
+
+Untuk tugas **Laporan Analisis Data / EDA** (dari `.ipynb` Google Colab maupun skrip Python non-Colab), gunakan panduan lengkap di [`references/pedoman_laporan_analisis_data.md`](references/pedoman_laporan_analisis_data.md) dan skrip ekstraktor [`scripts/render_colab_cells.py`](scripts/render_colab_cells.py):
+- **Urutan Dokumen:** Identitas langsung paling atas halaman 1 (tanpa cover, diikuti 1 baris kosong/enter) → **Bagian Depan: Narasi Laporan untuk Awam + Grafik Bersih** (wajib sebut sumber data, tautan, identitas riset, dan objek yang diteliti dalam paragraf mengalir) → **Bagian Belakang (Halaman Baru): Lampiran Bukti Pengerjaan** (1 screenshot = 1 kali run + jawaban singkat).
+- **Aturan Visual:** Seluruh teks wajib hitam (`#000000`), gunakan `officecli batch --input` untuk naskah panjang.
 
 ## 9. FORMAT LAPORAN PRAKTIKUM SECARA UMUM
 
