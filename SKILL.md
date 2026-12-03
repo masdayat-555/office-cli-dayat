@@ -61,6 +61,7 @@ office-cli/
 ├── templates/
 │   ├── template_jurnal_sinta.docx           # Master template OJS SINTA (A4, 1-inch, Page 1 Fit, APA Table)
 │   ├── template_laporan_tugas.docx          # Master template Laporan Tugas Kuliah / Paper Solusi IT (Netral, A4, Cover Resmi)
+│   ├── template_laporan_analisis_data.docx  # Master template Laporan Analisis Data (Colab/Non-Colab, Tanpa Cover, Hitam, Narasi + Lampiran)
 │   ├── template_laporan_tugas_akhir.docx    # Master template Skripsi / TA (A4, 4-3-3-3 cm, 5 Bab)
 │   ├── template_laporan_kerja_praktik.docx  # Master template Laporan KP / Magang Industri
 │   ├── template_laporan_praktikum.docx      # Master template Laporan Praktikum (Cover resmi Janabadra, Heading hitam, native SDT TOC)
@@ -476,7 +477,7 @@ Sesuai Supreme Directive 00, penyusunan tugas kuliah **WAJIB menggunakan OfficeC
 
 ### 8.9 Format Khusus Laporan Analisis Data (Colab / Jupyter / Non-Colab)
 
-Untuk tugas **Laporan Analisis Data / EDA** (dari `.ipynb` Google Colab maupun skrip Python non-Colab), gunakan panduan lengkap di [`references/pedoman_laporan_analisis_data.md`](references/pedoman_laporan_analisis_data.md) dan skrip ekstraktor [`scripts/render_colab_cells.py`](scripts/render_colab_cells.py):
+Untuk tugas **Laporan Analisis Data / EDA** (dari `.ipynb` Google Colab maupun skrip Python non-Colab), gunakan template [`templates/template_laporan_analisis_data.docx`](templates/template_laporan_analisis_data.docx), panduan lengkap di [`references/pedoman_laporan_analisis_data.md`](references/pedoman_laporan_analisis_data.md), dan skrip ekstraktor [`scripts/render_colab_cells.py`](scripts/render_colab_cells.py):
 - **Urutan Dokumen:** Identitas langsung paling atas halaman 1 (tanpa cover, diikuti 1 baris kosong/enter) → **Bagian Depan: Narasi Laporan untuk Awam + Grafik Bersih** (wajib sebut sumber data, tautan, identitas riset, dan objek yang diteliti dalam paragraf mengalir) → **Bagian Belakang (Halaman Baru): Lampiran Bukti Pengerjaan** (1 screenshot = 1 kali run + jawaban singkat).
 - **Aturan Visual:** Seluruh teks wajib hitam (`#000000`), gunakan `officecli batch --input` untuk naskah panjang.
 
