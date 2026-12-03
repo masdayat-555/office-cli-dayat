@@ -11,6 +11,14 @@ Skill ini merupakan ekosistem terpadu untuk penanganan dokumen digital bagi AI c
 
 ## 00. LARANGAN TERTINGGI (SUPREME DIRECTIVE)
 
+> [!IMPORTANT]
+> **PEMETAAN SKILL GLOBAL & LOKAL WAJIB (UNTUK SEMUA PENGGUNA & SEMUA OS):**
+> Sebelum mengeksekusi tugas apa pun (penulisan dokumen, analisis data, pembersihan gaya bahasa, konversi format, dll.), agen **WAJIB** memetakan dan memeriksa daftar skill yang terpasang di lingkungan masing-masing pengguna (baik di katalog skill aktif agen, folder global seperti `~/.agents/skills/`, `~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, maupun folder skill proyek `.agents/skills/` atau `.github/skills/` di Windows, macOS, maupun Linux) agar setiap skill yang relevan selalu terpakai saat dibutuhkan dan tidak pernah terlewat.
+
+> [!IMPORTANT]
+> **PEMETAAN SKILL GLOBAL & LOKAL WAJIB (UNTUK SEMUA PENGGUNA & SEMUA OS):**
+> Sebelum mengeksekusi tugas apa pun (penulisan dokumen, analisis data, pembersihan gaya bahasa, konversi format, dll.), agen **WAJIB** memetakan dan memeriksa daftar skill yang terpasang di lingkungan masing-masing pengguna (baik di katalog skill aktif agen, folder global seperti `~/.agents/skills/`, `~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, maupun folder skill proyek `.agents/skills/` atau `.github/skills/` di Windows, macOS, maupun Linux) agar setiap skill yang relevan selalu terpakai saat dibutuhkan dan tidak pernah terlewat.
+
 > [!CAUTION]
 > **DILARANG KERAS MENGGUNAKAN LIBRARY PIHAK KETIGA LAIN (`python-docx`, `openpyxl`, `python-pptx`, dll) UNTUK MENULIS ATAU MEMODIFIKASI DOKUMEN OFFICE.**
 > 
